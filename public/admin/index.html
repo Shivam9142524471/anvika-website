@@ -14,7 +14,7 @@
 <section id="tab-services" class="section"><div class="main-card"><h2>Services manager</h2><p class="help">Add, edit, reorder or remove service cards displayed on the website. Keep descriptions clear and accurate.</p><div id="servicesEditor"></div><div class="row" style="margin-top:14px"><button class="btn secondary" id="addService" type="button">+ Add service</button><button class="btn" id="saveServices" type="button">Save Services</button></div></div></section>
 <section id="tab-gallery" class="section"><div class="main-card"><h2>Photo gallery manager</h2><p class="help">Upload, edit or delete gallery photos.</p><div class="uploadbox"><form id="uploadForm"><div class="form-grid"><div class="full"><label for="photos">Choose photos (JPG, PNG, WEBP or GIF)</label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple required><div id="fileNames" class="help">No photos selected.</div><div id="selectedPreview" class="preview-grid"></div><div class="progress"><span id="bar"></span></div><div id="progressText" class="help">Maximum 15 photos per batch; up to 20 MB per photo (150 MB total per batch).</div></div><div class="full"><button class="btn" type="submit">Upload selected photos</button></div></div></form></div><div class="row" style="margin-top:22px;justify-content:space-between;flex-wrap:wrap"><h2>Uploaded photos</h2><div class="row" style="flex-wrap:wrap"><label style="display:flex;align-items:center;gap:7px;margin:0"><input id="selectAllPhotos" type="checkbox" style="width:auto"> Select all</label><button class="btn danger" id="deleteSelectedPhotos" type="button" disabled>Delete selected (0)</button><button class="btn secondary" id="findDuplicates" type="button">Find duplicate photos</button><button class="btn secondary" id="refresh" type="button">Refresh</button></div></div><div id="duplicateResults" class="status hidden"></div><div id="photosGrid" class="grid"></div><div id="photoEditModal" class="hidden" style="position:fixed;inset:0;background:#101f3acc;z-index:1000;overflow:auto;padding:18px"><div class="main-card" style="width:min(720px,100%);margin:20px auto"><h2>Edit photo</h2><p class="help">Preview changes before saving. The original gallery photo is replaced only after you press Save.</p><div id="editStatus" class="status" role="status">Loading photo editor…</div><canvas id="editCanvas" style="width:100%;max-height:380px;object-fit:contain;background:#eef1f5;border-radius:10px"></canvas><div class="form-grid"><div class="full"><label for="replacePhotoFile">Replace photo (optional)</label><input id="replacePhotoFile" type="file" accept="image/jpeg,image/png,image/webp"></div><div><label>Rotate</label><div class="row"><button class="btn secondary" id="rotateLeft" type="button">↶ Left</button><button class="btn secondary" id="rotateRight" type="button">↷ Right</button></div></div><div><label for="editBrightness">Brightness</label><input id="editBrightness" type="range" min="50" max="150" value="100"></div><div><label for="editContrast">Contrast</label><input id="editContrast" type="range" min="50" max="150" value="100"></div><div><label for="editCrop">Center crop</label><input id="editCrop" type="range" min="0" max="40" value="0"><small class="help">Move right to crop more from all edges.</small></div></div><div class="row" style="justify-content:flex-end;margin-top:18px;flex-wrap:wrap"><button class="btn secondary" id="cancelPhotoEdit" type="button">Cancel</button><button class="btn" id="savePhotoEdit" type="button">Save edited photo</button></div></div></div></div></section>
 <section id="tab-contact" class="section"><div class="main-card"><h2>Business contact details</h2><p class="help">These details appear in the public Contact section and footer.</p><form id="contactForm" class="form-grid"><div><label>Business name</label><input name="businessName" required maxlength="220"></div><div><label>Phone number</label><input name="phone" required maxlength="220"></div><div><label>Email address</label><input name="email" type="email" required maxlength="220"></div><div><label>Business address</label><input name="address" required maxlength="220"></div><div class="full"><hr style="border:0;border-top:1px solid var(--line)"><h2>Search engine (SEO) settings</h2><label>Browser / Google page title</label><input name="metaTitle" maxlength="220"><label>Search description</label><textarea name="metaDescription" maxlength="1200"></textarea><p class="help">SEO text helps search engines understand the page. It does not guarantee rankings.</p></div><div class="full"><button class="btn" type="submit">Save Contact & SEO Details</button></div></form></div></section>
-<section id="tab-enquiries" class="section"><div class="main-card"><div class="row" style="justify-content:space-between"><div><h2>Customer enquiries</h2><p class="help">Website enquiries stored securely in the ANVIKA database.</p></div><button class="btn secondary" id="refreshEnquiries" type="button">Refresh</button></div><div id="enquiriesList" class="grid">Loading enquiries…</div></div></section>
+<section id="tab-enquiries" class="section"><div class="main-card"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><div><h2>Customer enquiries / Query management</h2><p class="help">Track every business enquiry from receipt to resolution and closure.</p></div><div class="row" style="flex-wrap:wrap"><select id="enquiryFilter" aria-label="Filter enquiries by status" style="width:auto;min-width:150px"><option value="all">All queries</option><option value="new">New</option><option value="contacted">Contacted</option><option value="in_progress">In Progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select><button class="btn secondary" id="refreshEnquiries" type="button">Refresh</button></div></div><div id="enquiriesList" class="grid">Loading enquiries…</div></div></section>
 </main></div>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -39,26 +39,50 @@ $('loginForm').onsubmit=async e=>{e.preventDefault();const {data,error}=await su
 $('logout').onclick=async()=>{await supabase.auth.signOut();currentUser=null;$('app').classList.add('hidden');$('loginView').classList.remove('hidden')};
 document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('tab-'+b.dataset.tab).classList.add('active');$('pageTitle').textContent=titles[b.dataset.tab];if(b.dataset.tab==='enquiries')loadEnquiries()});
 async function loadEnquiries(){
- const root=$('enquiriesList');root.textContent='Loading enquiries…';
+ const root=$('enquiriesList'),filter=$('enquiryFilter');
+ root.textContent='Loading enquiries…';
  try{
   const {data,error}=await supabase.from('enquiries').select('*').order('created_at',{ascending:false}).limit(100);
   if(error)throw error;
-  root.innerHTML='';
-  if(!data||!data.length){root.textContent='No enquiries received yet.';return}
-  data.forEach(item=>{
-   const card=document.createElement('article');card.className='photo';
-   const body=document.createElement('div');body.className='body';
-   const heading=document.createElement('strong');heading.textContent=item.name+' · '+item.phone;
-   const org=document.createElement('small');org.textContent=item.organisation||'Individual enquiry';
-   const req=document.createElement('p');req.textContent=item.requirement||'No additional details';
-   const date=document.createElement('small');date.textContent=new Date(item.created_at).toLocaleString();
-   const status=document.createElement('select');['new','contacted','closed'].forEach(v=>status.add(new Option(v.toUpperCase(),v)));status.value=item.status;
-   status.onchange=async()=>{const {error}=await supabase.from('enquiries').update({status:status.value}).eq('id',item.id);if(error){notify(error.message,'error');status.value=item.status}else item.status=status.value};
-   const mail=document.createElement('a');mail.className='btn secondary';mail.textContent='Call / WhatsApp';mail.href='https://wa.me/'+item.phone.replace(/[^0-9]/g,'')+'?text='+encodeURIComponent('Hello '+item.name+', regarding your enquiry to ANVIKA.');
-   body.append(heading,org,req,date,status,mail);card.append(body);root.append(card);
-  });
+  enquiriesCache=data||[];
+  renderEnquiries();
  }catch(e){root.textContent='Enquiries load failed: '+e.message}
 }
+let enquiriesCache=[];
+function renderEnquiries(){
+ const root=$('enquiriesList'),filter=$('enquiryFilter')?.value||'all';
+ root.innerHTML='';
+ const labels={new:'New',contacted:'Contacted',in_progress:'In Progress',resolved:'Resolved',closed:'Closed'};
+ const rows=enquiriesCache.filter(item=>filter==='all'||(item.status||'new')===filter);
+ if(!rows.length){root.textContent='No enquiries in this status.';return}
+ rows.forEach(item=>{
+  const card=document.createElement('article');card.className='photo';
+  const body=document.createElement('div');body.className='body';
+  const heading=document.createElement('strong');heading.textContent=(item.name||'Customer')+' · '+(item.phone||'No phone');
+  const org=document.createElement('small');org.textContent=item.organisation||'Individual enquiry';
+  const req=document.createElement('p');req.textContent=item.requirement||'No additional details';
+  const date=document.createElement('small');date.textContent='Received: '+new Date(item.created_at).toLocaleString('en-IN');
+  const current=item.status||'new';
+  const statusLabel=document.createElement('label');statusLabel.textContent='Query status';
+  const status=document.createElement('select');
+  Object.entries(labels).forEach(([value,label])=>status.add(new Option(label,value)));
+  status.value=labels[current]?current:'new';
+  const save=document.createElement('button');save.type='button';save.className='btn';save.textContent='Save status';save.disabled=status.value===current;
+  status.onchange=()=>{save.disabled=status.value===current;save.textContent=status.value==='resolved'?'Mark Resolved':status.value==='closed'?'Close Query':'Save status'};
+  save.onclick=async()=>{
+   const next=status.value;save.disabled=true;save.textContent='Saving…';
+   const {error}=await supabase.from('enquiries').update({status:next}).eq('id',item.id);
+   if(error){notify('Status update failed: '+error.message,'error');save.disabled=false;save.textContent='Retry save';return}
+   item.status=next;notify('Query marked '+labels[next]+'.');renderEnquiries();
+  };
+  const actions=document.createElement('div');actions.className='actions';
+  const call=document.createElement('a');call.className='btn secondary';call.textContent='Call';call.href='tel:'+String(item.phone||'').replace(/[^+\\d]/g,'');
+  const wa=document.createElement('a');wa.className='btn secondary';wa.textContent='WhatsApp';wa.target='_blank';wa.rel='noopener';wa.href='https://wa.me/'+String(item.phone||'').replace(/[^0-9]/g,'')+'?text='+encodeURIComponent('Hello '+(item.name||'')+', regarding your enquiry to ANVIKA.');
+  actions.append(call,wa);
+  body.append(heading,org,req,date,statusLabel,status,save,actions);card.append(body);root.append(card);
+ });
+}
+$('enquiryFilter')?.addEventListener('change',renderEnquiries);
 $('refreshEnquiries').onclick=loadEnquiries;
 async function loadAll(){await Promise.all([loadSettings(),loadPhotos()])}
 async function loadSettings(){try{const {data,error}=await supabase.from('site_settings').select('data').eq('id','main').single();if(error)throw error;settings=data.data||{};fillForm('contentForm',settings);fillForm('contactForm',settings);renderServices();$('serviceCount').textContent=(settings.services||[]).length}catch(e){notify('Settings load failed: '+e.message,'error')}}
