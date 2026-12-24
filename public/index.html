@@ -98,6 +98,10 @@ if(enquiryForm){
   try{
    const {error}=await supabase.from('enquiries').insert(payload);
    if(error)throw error;
+   // Save the enquiry first. Email notification runs server-side; a mail outage
+   // must not lose the enquiry or prevent the customer from seeing confirmation.
+   const {error:mailError}=await supabase.functions.invoke('notify-enquiry',{body:payload});
+   if(mailError)console.error('ANVIKA email notification failed:',mailError);
    enquiryForm.hidden=true;
    const thanks=document.getElementById('enquiry-thanks');thanks.hidden=false;thanks.focus();
   }catch(err){errorBox.hidden=false;errorBox.textContent='Enquiry could not be submitted. Please call +91 82280 15480. '+(err.message||'');}
