@@ -148,7 +148,7 @@ async function findDuplicatePhotos(){
 $('findDuplicates').onclick=findDuplicatePhotos;
 async function editPhoto(p){const title=prompt('Photo title:',p.title);if(title===null)return;const category=prompt('Enter one category exactly:\n'+categories.join('\n'),p.category);if(category===null)return;if(!categories.includes(category)){notify('Invalid category.','error');return}const {error}=await supabase.from('gallery_photos').update({title,category}).eq('id',p.id);if(error){notify(error.message,'error');return}notify('Photo updated.');loadPhotos()}
 async function deletePhoto(p){if(!confirm('Permanently delete "'+p.title+'"?'))return;const {error:dbErr}=await supabase.from('gallery_photos').delete().eq('id',p.id);if(dbErr){notify(dbErr.message,'error');return}const {error:stErr}=await supabase.storage.from('anvika-gallery').remove([p.storage_path]);if(stErr){notify('Record deleted, but image cleanup failed: '+stErr.message,'error');return}notify('Photo deleted.');loadPhotos()}
-$('refresh').onclick=loadPhotos;
+$('refresh').onclick=()=>{const b=$('refresh');b.disabled=true;b.textContent='Refreshing…';window.location.reload();};
 checkSession();
 </script>
 </body></html>
