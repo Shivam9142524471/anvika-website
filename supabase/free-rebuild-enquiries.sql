@@ -4,7 +4,7 @@ alter table public.enquiries add column if not exists email text not null defaul
 
 alter table public.enquiries
   add constraint enquiries_name_valid check (length(trim(name)) between 2 and 120) not valid,
-  add constraint enquiries_phone_valid check (phone ~ '^[6-9][0-9]{9}$') not valid,
+  add constraint enquiries_phone_valid check (phone ~ '^[0-9]{10}$') not valid,
   add constraint enquiries_email_valid check (length(email) between 3 and 254 and email ~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$') not valid,
   add constraint enquiries_organisation_valid check (length(trim(organisation)) between 2 and 180) not valid,
   add constraint enquiries_requirement_valid check (length(trim(requirement)) between 10 and 3000) not valid;
@@ -15,7 +15,7 @@ create policy "Anyone can submit ANVIKA enquiries"
 on public.enquiries for insert to anon, authenticated
 with check (
   length(trim(name)) between 2 and 120
-  and phone ~ '^[6-9][0-9]{9}$'
+  and phone ~ '^[0-9]{10}$'
   and length(email) between 3 and 254
   and email ~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$'
   and length(trim(organisation)) between 2 and 180
