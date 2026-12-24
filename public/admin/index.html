@@ -161,7 +161,7 @@ function drawEditPreview(){
  ctx.drawImage(editImage,trimX,trimY,cw,ch,-(cw*scale)/2,-(ch*scale)/2,cw*scale,ch*scale);ctx.restore();
 }
 function loadEditorImage(src){
- return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('Could not load this image for editing.'));img.src=src});
+ return new Promise((resolve,reject)=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('Could not load this image for editing.'));img.src=src});
 }
 function closePhotoEditor(){
  $('photoEditModal').classList.add('hidden');editingPhoto=null;editImage=null;
@@ -195,7 +195,7 @@ $('savePhotoEdit').onclick=async()=>{
  finally{button.disabled=false;button.textContent='Save edited photo'}
 };
 async function editPhoto(p){
- editingPhoto=p;editRotation=0;$('editPhotoTitle').value=p.title||'';$('editPhotoCategory').value=categories.includes(p.category)?p.category:categories[0];
+ editingPhoto=p;editRotation=0;
  $('editBrightness').value=100;$('editContrast').value=100;$('editCrop').value=0;$('replacePhotoFile').value='';
  try{const url=supabase.storage.from('anvika-gallery').getPublicUrl(p.storage_path).data.publicUrl;editImage=await loadEditorImage(url);$('photoEditModal').classList.remove('hidden');drawEditPreview()}
  catch(e){editingPhoto=null;notify('Photo editor could not open: '+e.message,'error')}
