@@ -18,12 +18,12 @@ serve(async (req) => {
   try {
     const body = await req.json();
     const name = String(body.name ?? "").trim().slice(0, 120);
-    const phone = String(body.phone ?? "").replace(/\\D/g, "");
+    const phone = String(body.phone ?? "").replace(/\D/g, "");
     const email = String(body.email ?? "").trim().toLowerCase().slice(0, 254);
     const organisation = String(body.organisation ?? "").trim().slice(0, 180);
     const requirement = String(body.requirement ?? "").trim().slice(0, 3000);
-    const emailOk = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$/i.test(email);
-    if (name.length < 2 || name.length > 120 || !/^\\d{10}$/.test(phone) || !emailOk || organisation.length < 2 || requirement.length < 10) {
+    const emailOk = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email);
+    if (name.length < 2 || name.length > 120 || !/^\d{10}$/.test(phone) || !emailOk || organisation.length < 2 || requirement.length < 10) {
       return new Response(JSON.stringify({ error: "Name and valid phone are required" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
