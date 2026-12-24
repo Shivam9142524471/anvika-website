@@ -81,6 +81,15 @@ serve(async (req) => {
     }
     if (allowed !== true) return json(429, { error: "Too many attempts. Please try again in a few minutes." });
 
+    // Persist only after validation and rate limiting. Public clients have no INSERT policy.
+    const { error: insertError } = await admin.from("enquiries").insert({
+      name, phone, email, organisation, requirement,
+    });
+    if (insertError) {
+      console.error("Enquiry save failed:", insertError.message);
+      return json(500, { error: "Your enquiry could not be saved. Please try again." });
+    }
+
     const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (ch) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
     })[ch]!);
