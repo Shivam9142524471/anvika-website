@@ -1,2 +1,5 @@
 [functions.notify-enquiry]
 verify_jwt = false
+
+[functions.admin-password-reset]
+verify_jwt = false
