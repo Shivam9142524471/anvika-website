@@ -1,14 +1,75 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://yffworylbqxlmweujmjs.supabase.co; connect-src 'self' https://yffworylbqxlmweujmjs.supabase.co wss://yffworylbqxlmweujmjs.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ANVIKA Admin Recovery</title>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>ANVIKA Admin Recovery</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#f4f6fa;font-family:system-ui,Arial;color:#172238}.card{width:min(100%,440px);background:#fff;border:1px solid #e3e8f0;border-radius:16px;padding:28px;box-shadow:0 8px 28px #10213d0a}h1{margin:0 0 8px;color:#10213d}p{color:#66748a;line-height:1.5}label{display:block;font-weight:700;margin:16px 0 6px}input{width:100%;padding:12px;border:1px solid #d5dce7;border-radius:9px;font:inherit}.btn{margin-top:20px;border:0;border-radius:9px;padding:12px 16px;background:#c9ac6b;color:#10213d;font-weight:800;cursor:pointer;width:100%}.btn:disabled{opacity:.6}.status{margin-top:14px;padding:12px;border-radius:9px;background:#eef5ff;overflow-wrap:anywhere}.error{background:#fff0f0;color:#a11}.ok{background:#eff8f0;color:#176b2c}a{color:#174a83;font-weight:700}
-</style></head><body><main class="card"><h1>ANVIKA Admin Recovery</h1><p>Use the private recovery token configured in Supabase to set a new password for the existing authorised admin account. This does not create or delete an account.</p>
-<form id="recovery"><label for="token">Private recovery token</label><input id="token" type="password" autocomplete="off" required minlength="32"><label for="password">New password</label><input id="password" type="password" autocomplete="new-password" minlength="12" required><label for="confirm">Confirm new password</label><input id="confirm" type="password" autocomplete="new-password" minlength="12" required><button class="btn" id="submit" type="submit">Set new admin password</button></form><div id="status" class="status" role="status" hidden></div><p><a href="./">Back to Admin Login</a></p></main>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#f4f6fa;font-family:system-ui,Arial;color:#172238}.card{width:min(100%,440px);background:#fff;border:1px solid #e3e8f0;border-radius:16px;padding:28px;box-shadow:0 8px 28px #10213d0a}h1{margin:0 0 8px;color:#10213d}p{color:#66748a;line-height:1.5}label{display:block;font-weight:700;margin:16px 0 6px}input{width:100%;padding:12px;border:1px solid #d5dce7;border-radius:9px;font:inherit}.btn{margin-top:20px;border:0;border-radius:9px;padding:12px 16px;background:#c9ac6b;color:#10213d;font-weight:800;cursor:pointer;width:100%}.btn:disabled{opacity:.6}.status{margin-top:14px;padding:12px;border-radius:9px;background:#eef5ff;overflow-wrap:anywhere}.error{background:#fff0f0;color:#a11}.ok{background:#eff8f0;color:#176b2c}a{color:#174a83;font-weight:700}.muted{font-size:13px}
+</style>
+</head>
+<body>
+<main class="card">
+<h1>ANVIKA Admin Recovery</h1>
+<p id="intro">A secure password recovery link will be sent only to the registered ANVIKA administrator email address.</p>
+<form id="sendForm">
+<button class="btn" id="sendButton" type="submit">Send recovery link to registered email</button>
+</form>
+<form id="resetForm" hidden>
+<label for="password">New password</label><input id="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+<label for="confirm">Confirm new password</label><input id="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+<button class="btn" id="resetButton" type="submit">Update admin password</button>
+</form>
+<div id="status" class="status" role="status" hidden></div>
+<p class="muted">For security, recovery is restricted to the registered admin account. The email link is single-use and expires according to Supabase Auth settings.</p>
+<p><a href="./">Back to Admin Login</a></p>
+</main>
 <script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://yffworylbqxlmweujmjs.supabase.co';
-const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlmZndvcnlsYnF4bG13ZXVqbWpzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzcyMzAsImV4cCI6MjExMzcxMzIzMH0.Su2MFewAhnxGzTgWILNSeUqge_5JpfV0hVYRz8tGPlI';
-const form=document.getElementById('recovery'),status=document.getElementById('status'),button=document.getElementById('submit');
-form.addEventListener('submit',async event=>{event.preventDefault();status.hidden=true;const token=document.getElementById('token').value;const password=document.getElementById('password').value;const confirm=document.getElementById('confirm').value;if(password.length<12){status.textContent='Password must be at least 12 characters.';status.className='status error';status.hidden=false;return}if(password!==confirm){status.textContent='Passwords do not match.';status.className='status error';status.hidden=false;return}button.disabled=true;button.textContent='Updating securely…';try{const response=await fetch(SUPABASE_URL+'/functions/v1/admin-password-reset',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},body:JSON.stringify({token,newPassword:password})});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'Recovery failed. Check the token and try again.');form.reset();status.textContent='Password updated for the existing ANVIKA admin account. Return to Admin Login and sign in with your new password. Now remove the recovery secret from Supabase Edge Function Secrets.';status.className='status ok';status.hidden=false}catch(error){status.textContent=error.message;status.className='status error';status.hidden=false}finally{button.disabled=false;button.textContent='Set new admin password'}});
-</script></body></html>
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlmZndvcnlsYnF4bG13ZXVqbWpzIiwicm9sZSI6ImFub24iLCJpYXQiMTc5ODEzNzIzMCwiZXhwIjoyMTEzNzEzMjMwfQ.Su2MFewAhnxGzTgWILNSeUqge_5JpfV0hVYRz8tGPlI';
+const ADMIN_EMAIL='info.anvikafm@gmail.com';
+const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
+const sendForm=document.getElementById('sendForm'),resetForm=document.getElementById('resetForm');
+const status=document.getElementById('status'),sendButton=document.getElementById('sendButton'),resetButton=document.getElementById('resetButton');
+function show(message,type=''){status.textContent=message;status.className='status '+type;status.hidden=false}
+function showReset(){sendForm.hidden=true;resetForm.hidden=false;document.getElementById('intro').textContent='Your recovery link has been verified. Choose a new password for the ANVIKA admin account.';show('Email verification successful. Set your new password.','ok')}
+sendForm.addEventListener('submit',async event=>{
+ event.preventDefault();sendButton.disabled=true;sendButton.textContent='Sending secure link…';status.hidden=true;
+ try{
+  const redirectTo=window.location.origin+window.location.pathname;
+  const {error}=await supabase.auth.resetPasswordForEmail(ADMIN_EMAIL,{redirectTo});
+  if(error)throw error;
+  show('If the registered admin account is eligible, Supabase will send a password recovery link to '+ADMIN_EMAIL+'. Check Inbox and Spam.','ok');
+ }catch(error){show(error.message||'Could not send the recovery email. Check Supabase Auth URL settings and email configuration.','error')}
+ finally{sendButton.disabled=false;sendButton.textContent='Send recovery link to registered email'}
+});
+supabase.auth.onAuthStateChange((event,session)=>{
+ if(event==='PASSWORD_RECOVERY'&&session)showReset();
+});
+(async()=>{
+ const {data:{session},error}=await supabase.auth.getSession();
+ if(!error&&session&&window.location.hash.includes('type=recovery'))showReset();
+})();
+resetForm.addEventListener('submit',async event=>{
+ event.preventDefault();status.hidden=true;
+ const password=document.getElementById('password').value,confirm=document.getElementById('confirm').value;
+ if(password.length<12){show('Password must be at least 12 characters.','error');return}
+ if(password!==confirm){show('Passwords do not match.','error');return}
+ resetButton.disabled=true;resetButton.textContent='Updating password…';
+ try{
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session)throw new Error('Recovery session is missing or expired. Request a new recovery link.');
+  const {error}=await supabase.auth.updateUser({password});
+  if(error)throw error;
+  await supabase.auth.signOut();
+  resetForm.reset();resetForm.hidden=true;
+  show('Admin password updated successfully. Return to Admin Login and sign in with your new password.','ok');
+  window.history.replaceState({},document.title,window.location.pathname);
+ }catch(error){show(error.message||'Password update failed. Request a new recovery link.','error')}
+ finally{resetButton.disabled=false;resetButton.textContent='Update admin password'}
+});
+</script>
+</body>
+</html>
