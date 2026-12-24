@@ -18,7 +18,7 @@ header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:bl
 .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.08em;color:var(--navy);font-size:1.35rem}
 .mark{flex:none;display:block}.mark img{display:block;width:auto;height:auto;max-width:100%;max-height:45px}
 .brand small{display:block;font-size:.58rem;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-top:-4px}
-.links{display:flex;gap:25px;font-size:.92rem;font-weight:650;color:#34445d}.links a:hover{color:#a17b32}
+.links{display:flex;gap:25px;font-size:.92rem;font-weight:650;color:#34445d}.links a:hover{color:#a17b32}.menu-toggle{display:none;border:1px solid #dce1e9;background:#fff;color:var(--navy);border-radius:8px;padding:9px 12px;font-weight:800;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:8px;background:var(--gold);color:#14213a;font-weight:800;border:0}
 .hero{background:radial-gradient(circle at 85% 20%,#29466e 0,transparent 32%),linear-gradient(120deg,#0d1b33,#172d4f 65%,#203b60);color:white;padding:88px 0 82px;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
@@ -46,13 +46,13 @@ form{display:grid;gap:13px}form[hidden]{display:none}.website-check{position:abs
 footer{background:#0c192e;color:#cbd5e1;padding:30px 0}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.88rem}.foot strong{color:#fff}
 .form-error{margin:0;color:#b42318;font-size:.92rem}.form-error a{font-weight:700;text-decoration:underline}
 .thanks{background:var(--paper);border-radius:16px;padding:30px;outline:0}.thanks h3{margin:0 0 8px;color:var(--navy);font-size:1.4rem}.thanks p{margin:0;color:#475569}
-@media(max-width:800px){.gallery-grid{grid-template-columns:repeat(2,1fr)}.gallery-item img{height:170px}.links{display:none}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero{padding:65px 0}.cards{grid-template-columns:1fr}.cta-box{display:block}.cta-box .btn{margin-top:22px}.checks{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.gallery-grid{grid-template-columns:repeat(2,1fr)}.gallery-item img{height:170px}.menu-toggle{display:inline-flex}.links{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:16px 4%;border-bottom:1px solid #e8ebf1;box-shadow:0 12px 20px #14213a12;flex-direction:column;gap:14px}.links.open{display:flex}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero{padding:65px 0}.cards{grid-template-columns:1fr}.cta-box{display:block}.cta-box .btn{margin-top:22px}.checks{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="brand" href="#home"><span class="mark"><img src="anvika-logo.jpg" alt="ANVIKA logo"></span><span>ANVIKA<small>INTEGRATED FACILITY MANAGEMENT</small></span></a>
-  <nav class="links"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+  <button class="menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="publicNav">Menu ☰</button><nav class="links" id="publicNav"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
   <div style="display:flex;align-items:center;gap:10px"><a class="btn" href="#contact">Get in touch</a></div>
 </div></header>
 <main>
@@ -74,11 +74,7 @@ footer{background:#0c192e;color:#cbd5e1;padding:30px 0}.foot{display:flex;justif
   <div><div class="eyebrow">About ANVIKA</div><h2 style="font-size:2.5rem;line-height:1.15;color:var(--navy)">Committed to dependable facility support.</h2><p id="site-about-text" style="color:var(--muted)">ANVIKA Integrated Facility Management is a service-focused business based in Bokaro, Jharkhand. We aim to support healthcare institutions, offices and commercial establishments with dependable housekeeping, manpower and facility management services.</p><div class="checks"><div class="check">Service-oriented approach</div><div class="check">Professional coordination</div><div class="check">Defined work processes</div><div class="check">Client-focused support</div></div></div>
   <div class="about-panel"><div class="eyebrow">Our commitment</div><h3>Clean spaces. Coordinated teams. Reliable support.</h3><p>We work with clients to understand their facility requirements and deliver services according to agreed standards, schedules and responsibilities.</p></div>
 </div></section>
-<section id="gallery"><div class="wrap"><div class="section-head"><div class="eyebrow">Our work</div><h2>ANVIKA Photo Gallery</h2><p>Explore our facility management, housekeeping and support services.</p></div><div id="public-gallery" class="gallery-grid">
-  <article class="gallery-item"><img src="anvika-logo.jpg" alt="ANVIKA facility management photo"></article>
-  <article class="gallery-item"><img src="anvika-logo.jpg" alt="ANVIKA facility management photo"></article>
-  <article class="gallery-item"><img src="anvika-logo.jpg" alt="ANVIKA facility management photo"></article>
-</div></div></section>
+<section id="gallery"><div class="wrap"><div class="section-head"><div class="eyebrow">Our work</div><h2>ANVIKA Photo Gallery</h2><p>Explore our facility management, housekeeping and support services.</p></div><div id="public-gallery" class="gallery-grid"><p class="gallery-empty">Loading gallery photos…</p></div></div></section>
 <section class="cta"><div class="wrap cta-box"><div><h2 id="site-cta-title">Looking for dependable facility support?</h2><p id="site-cta-text">Tell us about your facility and the services you need.</p></div><a class="btn" href="#contact">Contact ANVIKA</a></div></section>
 <section id="contact"><div class="wrap"><div class="section-head"><div class="eyebrow">Contact</div><h2>Let’s discuss your requirements</h2><p>Reach out for housekeeping, manpower or facility management enquiries.</p></div>
 <div class="contact-grid"><div class="contact-info"><h3 id="site-business-name">ANVIKA</h3><div class="contact-line"><b>Business</b>Integrated Facility Management</div><div class="contact-line"><b>Location</b><span id="site-address">Chas, Bokaro Steel City, Jharkhand – 827013, India</span></div><div class="contact-line"><b>Phone</b><a id="site-phone" href="tel:+918228015480">+91 82280 15480</a></div><div class="contact-line"><b>Email</b><a id="site-email" href="mailto:Info.anvikafm@gmail.com">Info.anvikafm@gmail.com</a></div><div class="contact-line"><b>Services</b>Housekeeping · Manpower Supply · Facility Management</div></div>
@@ -92,6 +88,18 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const supabase=createClient('https://yffworylbqxlmweujmjs.supabase.co','sb_publishable_zFV0IkeO4f1Nj6Jvj3z1yA_v7ct06BX');
 // Record a page visit without collecting personal information.
 supabase.from('site_visits').insert({page_path:window.location.pathname}).then(({error})=>{if(error)console.warn('Visitor count is not configured yet:',error.message)});
+const menuToggle=document.getElementById('mobileMenuToggle');
+const publicNav=document.getElementById('publicNav');
+if(menuToggle&&publicNav){
+ menuToggle.addEventListener('click',()=>{
+  const opened=publicNav.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded',String(opened));
+  menuToggle.textContent=opened?'Close ✕':'Menu ☰';
+ });
+ publicNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+  publicNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='Menu ☰';
+ }));
+}
 const enquiryForm=document.getElementById('enquiry-form');
 if(enquiryForm){
  enquiryForm.addEventListener('submit',async event=>{
@@ -99,7 +107,8 @@ if(enquiryForm){
   const button=enquiryForm.querySelector('button[type="submit"]');
   const errorBox=enquiryForm.querySelector('.form-error');
   button.disabled=true;button.textContent='Sending…';errorBox.hidden=true;
-  const fd=new FormData(enquiryForm);\n  if(String(fd.get("website")||"").trim()){enquiryForm.hidden=true;document.getElementById("enquiry-thanks").hidden=false;return;}
+  const fd=new FormData(enquiryForm);
+  if(String(fd.get("website")||"").trim()){enquiryForm.hidden=true;document.getElementById("enquiry-thanks").hidden=false;return;}
   const payload={name:String(fd.get('name')||'').trim(),phone:String(fd.get('phone')||'').replace(/\D/g,''),email:String(fd.get('email')||'').trim().toLowerCase(),organisation:String(fd.get('organisation')||'').trim(),requirement:String(fd.get('requirement')||'').trim()};
   const emailOk=/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(payload.email);
   if(payload.name.length<2||payload.name.length>120||! /^\d{10}$/.test(payload.phone)||!emailOk||payload.organisation.length<2||payload.organisation.length>180||payload.requirement.length<10||payload.requirement.length>3000){errorBox.hidden=false;errorBox.textContent='Please enter a valid name, 10-digit Indian mobile number, valid email address, organisation and requirement (at least 10 characters).';button.disabled=false;button.textContent='Send enquiry';return}
@@ -123,8 +132,18 @@ if(enquiryForm){
    const email=document.getElementById('site-email');if(email&&s.email){email.textContent=s.email;email.href='mailto:'+s.email}
    const root=document.getElementById('site-services');if(root&&Array.isArray(s.services)){root.innerHTML='';s.services.forEach(x=>{const card=document.createElement('article');card.className='card';const icon=document.createElement('div');icon.className='icon';icon.textContent=x.icon||'✦';const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.textContent=x.description;card.append(icon,h,p);root.append(card)})}
   }
-  const {data:photos,error:photoError}=await supabase.from('gallery_photos').select('storage_path').order('created_at',{ascending:false});
-  if(!photoError&&photos){const root=document.getElementById('public-gallery');root.innerHTML='';photos.forEach(p=>{const card=document.createElement('article');card.className='gallery-item';const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.fetchPriority='low';img.src=supabase.storage.from('anvika-gallery').getPublicUrl(p.storage_path).data.publicUrl;img.alt='ANVIKA facility management gallery photo';card.append(img);root.append(card)})}
+  const root=document.getElementById('public-gallery');
+  const {data:photos,error:photoError}=await supabase.from('gallery_photos').select('id,storage_path,content_type,created_at').order('created_at',{ascending:false});
+  if(photoError)throw photoError;
+  root.innerHTML='';
+  if(!photos||photos.length===0){const empty=document.createElement('p');empty.className='gallery-empty';empty.textContent='Our gallery is being updated. Please check back soon.';root.append(empty);}
+  else photos.forEach((p,index)=>{
+   const card=document.createElement('article');card.className='gallery-item';
+   const img=document.createElement('img');img.loading=index<6?'eager':'lazy';img.decoding='async';img.alt='ANVIKA facility management gallery photo';
+   img.src=supabase.storage.from('anvika-gallery').getPublicUrl(p.storage_path).data.publicUrl;
+   img.onerror=()=>{card.innerHTML='';const fallback=document.createElement('div');fallback.className='gallery-empty';fallback.textContent='Photo temporarily unavailable';card.append(fallback);};
+   card.append(img);root.append(card);
+  });
  }catch(e){console.error('ANVIKA content load failed',e)}
 })();
 </script>
