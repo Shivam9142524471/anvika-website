@@ -20,7 +20,7 @@ drop policy if exists "Signed-in admins can view website visits" on public.site_
 create policy "Signed-in admins can view website visits"
 on public.site_visits for select
 to authenticated
-using (true);
+using (auth.uid() = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid);
 
 grant insert on public.site_visits to anon, authenticated;
 grant select on public.site_visits to authenticated;
