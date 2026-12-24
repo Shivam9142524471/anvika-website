@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Sitemap: https://shivam9142524471.github.io/anvika-website/sitemap.xml
