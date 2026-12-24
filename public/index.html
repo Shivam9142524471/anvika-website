@@ -47,6 +47,50 @@ footer{background:#0c192e;color:#cbd5e1;padding:30px 0}.foot{display:flex;justif
 .form-error{margin:0;color:#b42318;font-size:.92rem}.form-error a{font-weight:700;text-decoration:underline}
 .thanks{background:var(--paper);border-radius:16px;padding:30px;outline:0}.thanks h3{margin:0 0 8px;color:var(--navy);font-size:1.4rem}.thanks p{margin:0;color:#475569}
 @media(max-width:800px){.gallery-grid{grid-template-columns:repeat(2,1fr)}.gallery-item img{height:170px}.menu-toggle{display:inline-flex}.links{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:16px 4%;border-bottom:1px solid #e8ebf1;box-shadow:0 12px 20px #14213a12;flex-direction:column;gap:14px}.links.open{display:flex}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero{padding:65px 0}.cards{grid-template-columns:1fr}.cta-box{display:block}.cta-box .btn{margin-top:22px}.checks{grid-template-columns:1fr 1fr}}
+
+/* Premium polish: lightweight CSS only; no paid assets or external dependencies */
+:root{--gold:#d8b66f;--blue:#1767a8;--ink:#14243d}
+::selection{background:#d8b66f;color:#101f3a}
+header{box-shadow:0 5px 24px #10213b0a}
+.nav{min-height:76px}
+.brand{gap:14px}
+.brand small{letter-spacing:.14em}
+.btn{background:linear-gradient(135deg,#e4c982,#c9a95e);box-shadow:0 8px 20px #c9ac6b38;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px #c9ac6b55}
+.btn-outline{transition:background .2s ease,border-color .2s ease}
+.btn-outline:hover{background:#ffffff18;border-color:#fff}
+.hero{position:relative;background:radial-gradient(ellipse at 88% 12%,#3c6595 0,transparent 34%),radial-gradient(ellipse at 8% 100%,#1d3b63 0,transparent 38%),linear-gradient(120deg,#0b1930,#142b4d 62%,#203e66)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero-grid{position:relative;z-index:1}
+.hero-card{backdrop-filter:blur(10px);border-radius:24px}
+.hero-symbol{box-shadow:0 12px 30px #07132630}
+.hero-card .pill{background:#ffffffeb;color:#203858;border:1px solid #ffffff80}
+section{scroll-margin-top:88px}
+.services{background:linear-gradient(180deg,#f5f7fb,#eef3f9)}
+.section-head h2{letter-spacing:-.035em;color:#14243d}
+.cards{align-items:stretch}
+.card{position:relative;overflow:hidden;border-radius:18px;border-color:#e0e7f0;box-shadow:0 10px 28px #14213a0b;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#1767a8,#d8b66f);opacity:0;transition:opacity .2s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 38px #14213a16;border-color:#c7d7e9}
+.card:hover:before{opacity:1}
+.icon{background:linear-gradient(145deg,#eaf2fb,#f7edda);color:#1767a8}
+.about-panel{background:radial-gradient(circle at 100% 0,#2d527f,transparent 42%),linear-gradient(145deg,#101f3a,#1d385d);box-shadow:0 18px 44px #101f3a20}
+.check{transition:transform .18s ease,box-shadow .18s ease}
+.check:hover{transform:translateY(-2px);box-shadow:0 8px 20px #12345a16}
+.cta-box{background:radial-gradient(circle at 100% 0,#365a85,transparent 40%),linear-gradient(110deg,#101f3a,#243f67);box-shadow:0 18px 42px #101f3a20}
+.contact-info{border:1px solid #e4eaf2;box-shadow:0 10px 28px #14213a08}
+input,textarea{transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,textarea:focus{outline:0;border-color:#1767a8;box-shadow:0 0 0 3px #1767a81a}
+form .btn{min-height:48px}
+.foot a{color:#e4c982}
+.foot a:hover{text-decoration:underline}
+.whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:20;display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:999px;background:#16834b;color:#fff;font-weight:850;box-shadow:0 10px 28px #082b1a45;transition:transform .2s ease,background .2s ease}
+.whatsapp-float:hover{transform:translateY(-3px);background:#106d3e}
+.whatsapp-float span:first-child{font-size:1.15rem}
+@media(max-width:800px){.hero{padding:62px 0}.hero-grid{gap:32px}.hero-card{max-width:520px}.cta-box{padding:30px}.whatsapp-float{right:14px;bottom:14px;padding:12px 15px}}
+@media(max-width:600px){.checks{grid-template-columns:1fr!important}.check{min-height:52px}.hero h1{font-size:clamp(2.45rem,12vw,3.5rem)}.hero-actions{gap:10px}.hero-actions .btn,.hero-actions .btn-outline{width:100%;text-align:center}.section-head{margin-bottom:30px}.gallery-grid{grid-template-columns:1fr}.gallery-item img{height:220px}.cta-box{border-radius:16px}.whatsapp-float{width:54px;height:54px;justify-content:center;padding:0}.whatsapp-float .wa-label{display:none}}
+
+.trust-strip{background:#fff;border-bottom:1px solid #e8edf4}.trust-inner{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:17px 0;color:#334a68;font-size:.88rem;font-weight:800}.trust-inner i{width:5px;height:5px;border-radius:50%;background:#d0ad63}@media(max-width:600px){.trust-inner{gap:9px 14px;padding:14px 0;font-size:.78rem}.trust-inner i{display:none}}
 </style>
 </head>
 <body>
@@ -64,6 +108,7 @@ footer{background:#0c192e;color:#cbd5e1;padding:30px 0}.foot{display:flex;justif
   </div>
   <div class="hero-card"><div class="hero-symbol"><img src="anvika-logo.jpg" alt="ANVIKA logo"></div><h2>ANVIKA</h2><p>INTEGRATED FACILITY MANAGEMENT</p><div class="pill-row"><span class="pill">Housekeeping</span><span class="pill">Manpower</span><span class="pill">Facility Support</span></div></div>
 </div></section>
+<div class="trust-strip"><div class="wrap trust-inner"><span>Healthcare &amp; Hospitals</span><i></i><span>Offices &amp; Commercial Spaces</span><i></i><span>Housekeeping · Manpower · Facility Support</span></div></div>
 <section class="services" id="services"><div class="wrap"><div class="section-head"><div class="eyebrow">What we do</div><h2>Services built around your facility</h2><p>Practical support services designed to help workplaces stay clean, organised and operational.</p></div>
 <div class="cards" id="site-services">
   <article class="card"><div class="icon">✦</div><h3>Housekeeping & Cleaning</h3><p>Routine cleaning and housekeeping support for hospitals, offices and commercial spaces, based on the agreed scope of work.</p></article>
@@ -81,6 +126,7 @@ footer{background:#0c192e;color:#cbd5e1;padding:30px 0}.foot{display:flex;justif
 <div><form id="enquiry-form" name="enquiry" novalidate><div class="website-check" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div><input type="text" name="name" aria-label="Name" placeholder="Your name" required><div style="display:flex;align-items:center;border:1px solid #d5dce7;border-radius:9px;background:#fff;margin:0 0 14px"><span style="padding:0 13px;font-weight:800;color:#172238;border-right:1px solid #d5dce7">+91</span><input type="tel" name="phone" aria-label="10-digit phone number" placeholder="Enter 10-digit number" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" title="Enter exactly 10 digits after +91" autocomplete="tel-national" style="border:0;margin:0;outline-offset:0" required></div><input type="email" name="email" aria-label="Email address" placeholder="Your email address" maxlength="254" autocomplete="email" required><input type="text" name="organisation" aria-label="Organisation" placeholder="Hospital / Company name" minlength="2" maxlength="180" required><textarea name="requirement" aria-label="Requirement" placeholder="Tell us about your service requirement" minlength="10" maxlength="3000" required></textarea><button class="btn" type="submit">Send enquiry</button><p class="form-error" role="alert" hidden>Sorry, your enquiry could not be sent. Please try again or call us on <a href="tel:+918228015480">+91 82280 15480</a>.</p></form>
 <div class="thanks" id="enquiry-thanks" tabindex="-1" hidden><h3>Thank you!</h3><p>We have received your enquiry and will get back to you soon.</p></div></div></div></div></section>
 </main>
+<a class="whatsapp-float" href="https://wa.me/918228015480?text=Hello%20ANVIKA%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with ANVIKA on WhatsApp"><span>◉</span><span class="wa-label">WhatsApp Us</span></a>
 <footer><div class="wrap foot"><div><strong id="site-footer-name">ANVIKA</strong> · Integrated Facility Management</div><div id="site-footer-address">Chas, Bokaro Steel City, Jharkhand – 827013</div><div><a href="privacy.html">Privacy Policy</a> · © <span id="year">2026</span> ANVIKA. All rights reserved.</div></div></footer>
 
 <script type="module">
