@@ -86,6 +86,8 @@ footer{background:#0c192e;color:#cbd5e1;padding:30px 0}.foot{display:flex;justif
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const supabase=createClient('https://yffworylbqxlmweujmjs.supabase.co','sb_publishable_zFV0IkeO4f1Nj6Jvj3z1yA_v7ct06BX');
+// Record a page visit without collecting personal information.
+supabase.from('site_visits').insert({page_path:window.location.pathname}).then(({error})=>{if(error)console.warn('Visitor count is not configured yet:',error.message)});
 const enquiryForm=document.getElementById('enquiry-form');
 if(enquiryForm){
  enquiryForm.addEventListener('submit',async event=>{
