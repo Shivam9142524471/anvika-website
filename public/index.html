@@ -85,26 +85,14 @@ footer{background:#0c192e;color:#cbd5e1;padding:30px 0}.foot{display:flex;justif
 <script>
 (function(){
   var form=document.querySelector('form[name="enquiry"]');
-  var thanks=document.getElementById('enquiry-thanks');
-  var error=form.querySelector('.form-error');
-  var button=form.querySelector('button[type="submit"]');
   form.addEventListener('submit',function(event){
     event.preventDefault();
-    error.hidden=true;
-    button.disabled=true;
-    fetch('/',{
-      method:'POST',
-      headers:{'Content-Type':'application/x-www-form-urlencoded'},
-      body:new URLSearchParams(new FormData(form)).toString()
-    }).then(function(response){
-      if(!response.ok)throw new Error('Form submission failed: '+response.status);
-      form.hidden=true;
-      thanks.hidden=false;
-      thanks.focus();
-    }).catch(function(){
-      error.hidden=false;
-      button.disabled=false;
-    });
+    var data=new FormData(form);
+    var lines=[];
+    data.forEach(function(value,key){lines.push(key+': '+value);});
+    var subject=encodeURIComponent('ANVIKA Website Enquiry');
+    var body=encodeURIComponent(lines.join('\n'));
+    window.location.href='mailto:Info.anvikafm@gmail.com?subject='+subject+'&body='+body;
   });
 })();
 </script>
