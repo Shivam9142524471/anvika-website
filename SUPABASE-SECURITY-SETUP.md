@@ -19,9 +19,9 @@ This file records the live configuration of project `yffworylbqxlmweujmjs`. The 
 
 1. **Resend notification secret:** confirm that `RESEND_API_KEY` is set in Supabase → Edge Functions → Secrets. The enquiry will still be saved when this secret is absent, but the response will report `emailSent: false` and the email notification will not go out. Never paste the secret into chat or GitHub.
 2. **Admin recovery secret:** `ANVIKA_ADMIN_RECOVERY_TOKEN` was exposed in an earlier conversation. Rotate it to a new random value of at least 32 characters in Supabase → Edge Functions → Secrets. Do not share the value.
-3. **Admin recovery function deployment:** the live `admin-password-reset` function is still on an older deployment. Its current JWT-verification setting must be reconciled with `public/admin/recover.html`, which sends the publishable key but no user JWT. After the secret is rotated, redeploy the repository version and verify password recovery end-to-end.
+3. **Admin recovery:** the live `admin-password-reset` function is currently version 1 with JWT verification enabled. The recovery page has been updated to send the public anon JWT as its Authorization bearer token, which matches that gateway setting; this front-end fix still needs its GitHub Pages deployment and a real recovery test. Rotate `ANVIKA_ADMIN_RECOVERY_TOKEN` before using recovery. The deployed v1 function still includes the legacy Netlify origin; the repository source has the GitHub Pages origin only.
 4. **Leaked-password protection:** Supabase's Auth advisor still reports this setting as disabled. Enable it in the Supabase Dashboard under Authentication password/security settings.
-5. **Final live test:** submit one genuine test enquiry from the public page, confirm it appears in Admin → Enquiries, and confirm the notification email arrives. No test enquiry was inserted during this audit.
+5. **Final live test:** submit one genuine test enquiry from the public page, confirm it appears in Admin → Enquiries, and confirm the notification email arrives. No test enquiry was inserted during this audit, and the new version 3 Edge Function has not yet received a live test submission.
 
 ## Important security notes
 
