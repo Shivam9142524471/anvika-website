@@ -117,7 +117,7 @@ values ('main', jsonb_build_object(
 on conflict (id) do nothing;
 
 create or replace function public.touch_site_settings_updated_at()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = pg_catalog as $
 begin new.updated_at = now(); return new; end;
 $$;
 drop trigger if exists site_settings_updated_at on public.site_settings;
