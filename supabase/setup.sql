@@ -25,7 +25,7 @@ on public.site_settings for select to anon, authenticated using (true);
 
 drop policy if exists "Admins can manage site settings" on public.site_settings;
 create policy "Admins can manage site settings"
-on public.site_settings for all to authenticated using (true) with check (true);
+on public.site_settings for all to authenticated using (auth.uid() = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid) with check (auth.uid() = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid);
 
 drop policy if exists "Public can read gallery photos" on public.gallery_photos;
 create policy "Public can read gallery photos"
@@ -33,7 +33,7 @@ on public.gallery_photos for select to anon, authenticated using (true);
 
 drop policy if exists "Admins can manage gallery photos" on public.gallery_photos;
 create policy "Admins can manage gallery photos"
-on public.gallery_photos for all to authenticated using (true) with check (true);
+on public.gallery_photos for all to authenticated using (auth.uid() = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid) with check (auth.uid() = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid);
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('anvika-gallery', 'anvika-gallery', true, 4194304, array['image/jpeg','image/png','image/webp','image/gif'])
