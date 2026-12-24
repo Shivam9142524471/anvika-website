@@ -28,7 +28,7 @@
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://yffworylbqxlmweujmjs.supabase.co';
-const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlmZndvcnlsYnF4bG13ZXVqbWpzIiwicm9sZSI6ImFub24iLCJpYXQiMTc5ODEzNzIzMCwiZXhwIjoyMTEzNzEzMjMwfQ.Su2MFewAhnxGzTgWILNSeUqge_5JpfV0hVYRz8tGPlI';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlmZndvcnlsYnF4bG13ZXVqbWpzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzcyMzAsImV4cCI6MjExMzcxMzIzMH0.Su2MFewAhnxGzTgWILNSeUqge_5JpfV0hVYRz8tGPlI';
 const ADMIN_EMAIL='info.anvikafm@gmail.com';
 const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
 const sendForm=document.getElementById('sendForm'),resetForm=document.getElementById('resetForm');
