@@ -12,7 +12,7 @@
 <section id="tab-overview" class="section active"><div class="stats"><div class="stat"><strong id="photoCount">—</strong><span>Gallery photos</span></div><div class="stat"><strong id="serviceCount">—</strong><span>Services listed</span></div><div class="stat"><strong>Live</strong><span>Website status (last published deploy)</span></div><div class="stat"><strong id="visitorCount">—</strong><span>Website visits (all time)</span><small id="todayVisitorCount" class="muted">Today: —</small></div></div><div class="main-card"><div class="row" style="justify-content:space-between"><div><h2>Recent website visits</h2><p class="help">Visible only in the signed-in admin dashboard.</p></div><button class="btn secondary" id="refreshVisits" type="button">Refresh</button></div><div id="visitorList" class="grid">Loading visits…</div></div><div class="main-card"><h2>Website management</h2><p class="muted">Use the left menu to update homepage text, services, photos, contact details and search preview settings.</p><div class="linkcard"><div><b>Public website</b><div class="help">Open your current ANVIKA website.</div></div><a href="../" target="_blank" rel="noopener">Open website ↗</a></div><div class="linkcard"><div><b>Enquiry submissions</b><div class="help">Review messages submitted through the contact form.</div></div><a href="https://app.netlify.com/projects/anvikafm/forms" target="_blank" rel="noopener">Open submissions ↗</a></div></div><div class="main-card"><h2>Quick checklist</h2><p class="help">Keep phone, email, business address and service descriptions accurate. Use real project photos and only publish claims your business can verify.</p></div></section>
 <section id="tab-content" class="section"><div class="main-card"><h2>Homepage content</h2><p class="help">Edit the main banner, company introduction and call-to-action shown on the public website.</p><form id="contentForm" class="form-grid"><div><label>Hero small heading</label><input name="heroEyebrow" maxlength="220"></div><div><label>Main headline</label><input name="heroTitle" maxlength="220"></div><div class="full"><label>Hero description</label><textarea name="heroText" maxlength="1200"></textarea></div><div class="full"><label>About ANVIKA</label><textarea name="aboutText" maxlength="1200"></textarea></div><div><label>CTA heading</label><input name="ctaTitle" maxlength="220"></div><div><label>CTA description</label><input name="ctaText" maxlength="220"></div><div class="full"><button class="btn" type="submit">Save Homepage Content</button></div></form></div></section>
 <section id="tab-services" class="section"><div class="main-card"><h2>Services manager</h2><p class="help">Add, edit, reorder or remove service cards displayed on the website. Keep descriptions clear and accurate.</p><div id="servicesEditor"></div><div class="row" style="margin-top:14px"><button class="btn secondary" id="addService" type="button">+ Add service</button><button class="btn" id="saveServices" type="button">Save Services</button></div></div></section>
-<section id="tab-gallery" class="section"><div class="main-card"><h2>Photo gallery manager</h2><p class="help">Upload real project photos, update titles/categories or delete old photos.</p><div class="uploadbox"><form id="uploadForm"><div class="form-grid"><div class="full"><label for="photos">Choose photos (JPG, PNG, WEBP or GIF)</label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple required><div id="fileNames" class="help">No photos selected.</div><div id="selectedPreview" class="preview-grid"></div><div class="progress"><span id="bar"></span></div><div id="progressText" class="help">Maximum 15 photos per batch; up to 20 MB per photo (150 MB total per batch).</div></div><div class="full"><button class="btn" type="submit">Upload selected photos</button></div></div></form></div><div class="row" style="margin-top:22px;justify-content:space-between;flex-wrap:wrap"><h2>Uploaded photos</h2><div class="row" style="flex-wrap:wrap"><label style="display:flex;align-items:center;gap:7px;margin:0"><input id="selectAllPhotos" type="checkbox" style="width:auto"> Select all</label><button class="btn danger" id="deleteSelectedPhotos" type="button" disabled>Delete selected (0)</button><button class="btn secondary" id="findDuplicates" type="button">Find duplicate photos</button><button class="btn secondary" id="refresh" type="button">Refresh</button></div></div><div id="duplicateResults" class="status hidden"></div><div id="photosGrid" class="grid"></div><div id="photoEditModal" class="hidden" style="position:fixed;inset:0;background:#101f3acc;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px"><div class="main-card" style="width:min(460px,100%);margin:0"><h2>Edit photo details</h2><label for="editPhotoTitle">Photo title</label><input id="editPhotoTitle" maxlength="100"><label for="editPhotoCategory">Category</label><select id="editPhotoCategory"></select><div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn secondary" id="cancelPhotoEdit" type="button">Cancel</button><button class="btn" id="savePhotoEdit" type="button">Save changes</button></div></div></div></div></section>
+<section id="tab-gallery" class="section"><div class="main-card"><h2>Photo gallery manager</h2><p class="help">Upload real project photos, update titles/categories or delete old photos.</p><div class="uploadbox"><form id="uploadForm"><div class="form-grid"><div class="full"><label for="photos">Choose photos (JPG, PNG, WEBP or GIF)</label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple required><div id="fileNames" class="help">No photos selected.</div><div id="selectedPreview" class="preview-grid"></div><div class="progress"><span id="bar"></span></div><div id="progressText" class="help">Maximum 15 photos per batch; up to 20 MB per photo (150 MB total per batch).</div></div><div class="full"><button class="btn" type="submit">Upload selected photos</button></div></div></form></div><div class="row" style="margin-top:22px;justify-content:space-between;flex-wrap:wrap"><h2>Uploaded photos</h2><div class="row" style="flex-wrap:wrap"><label style="display:flex;align-items:center;gap:7px;margin:0"><input id="selectAllPhotos" type="checkbox" style="width:auto"> Select all</label><button class="btn danger" id="deleteSelectedPhotos" type="button" disabled>Delete selected (0)</button><button class="btn secondary" id="findDuplicates" type="button">Find duplicate photos</button><button class="btn secondary" id="refresh" type="button">Refresh</button></div></div><div id="duplicateResults" class="status hidden"></div><div id="photosGrid" class="grid"></div><div id="photoEditModal" class="hidden" style="position:fixed;inset:0;background:#101f3acc;z-index:1000;overflow:auto;padding:18px"><div class="main-card" style="width:min(720px,100%);margin:20px auto"><h2>Edit photo</h2><p class="help">Preview changes before saving. The original gallery photo is replaced only after you press Save.</p><canvas id="editCanvas" style="width:100%;max-height:380px;object-fit:contain;background:#eef1f5;border-radius:10px"></canvas><div class="form-grid"><div><label for="editPhotoTitle">Photo title</label><input id="editPhotoTitle" maxlength="100"></div><div><label for="editPhotoCategory">Category</label><select id="editPhotoCategory"></select></div><div class="full"><label for="replacePhotoFile">Replace photo (optional)</label><input id="replacePhotoFile" type="file" accept="image/jpeg,image/png,image/webp"></div><div><label>Rotate</label><div class="row"><button class="btn secondary" id="rotateLeft" type="button">↶ Left</button><button class="btn secondary" id="rotateRight" type="button">↷ Right</button></div></div><div><label for="editBrightness">Brightness</label><input id="editBrightness" type="range" min="50" max="150" value="100"></div><div><label for="editContrast">Contrast</label><input id="editContrast" type="range" min="50" max="150" value="100"></div><div><label for="editCrop">Center crop</label><input id="editCrop" type="range" min="0" max="40" value="0"><small class="help">Move right to crop more from all edges.</small></div></div><div class="row" style="justify-content:flex-end;margin-top:18px;flex-wrap:wrap"><button class="btn secondary" id="cancelPhotoEdit" type="button">Cancel</button><button class="btn" id="savePhotoEdit" type="button">Save edited photo</button></div></div></div></div></section>
 <section id="tab-contact" class="section"><div class="main-card"><h2>Business contact details</h2><p class="help">These details appear in the public Contact section and footer.</p><form id="contactForm" class="form-grid"><div><label>Business name</label><input name="businessName" required maxlength="220"></div><div><label>Phone number</label><input name="phone" required maxlength="220"></div><div><label>Email address</label><input name="email" type="email" required maxlength="220"></div><div><label>Business address</label><input name="address" required maxlength="220"></div><div class="full"><hr style="border:0;border-top:1px solid var(--line)"><h2>Search engine (SEO) settings</h2><label>Browser / Google page title</label><input name="metaTitle" maxlength="220"><label>Search description</label><textarea name="metaDescription" maxlength="1200"></textarea><p class="help">SEO text helps search engines understand the page. It does not guarantee rankings.</p></div><div class="full"><button class="btn" type="submit">Save Contact & SEO Details</button></div></form></div></section>
 <section id="tab-enquiries" class="section"><div class="main-card"><div class="row" style="justify-content:space-between"><div><h2>Customer enquiries</h2><p class="help">Website enquiries stored securely in the ANVIKA database.</p></div><button class="btn secondary" id="refreshEnquiries" type="button">Refresh</button></div><div id="enquiriesList" class="grid">Loading enquiries…</div></div></section>
 </main></div>
@@ -146,22 +146,60 @@ async function findDuplicatePhotos(){
  finally{button.disabled=false;button.textContent='Find duplicate photos'}
 }
 $('findDuplicates').onclick=findDuplicatePhotos;
-let editingPhoto=null;
+let editingPhoto=null,editImage=null,editRotation=0,editObjectUrl=null;
 categories.forEach(category=>$('editPhotoCategory').add(new Option(category,category)));
-function closePhotoEditor(){$('photoEditModal').classList.add('hidden');editingPhoto=null}
+function drawEditPreview(){
+ if(!editImage)return;
+ const canvas=$('editCanvas'),ctx=canvas.getContext('2d');
+ const crop=Number($('editCrop').value)/100,brightness=Number($('editBrightness').value),contrast=Number($('editContrast').value);
+ const sw=editImage.naturalWidth||editImage.width,sh=editImage.naturalHeight||editImage.height;
+ const trimX=sw*crop,trimY=sh*crop,cw=sw-2*trimX,ch=sh-2*trimY;
+ const rad=editRotation*Math.PI/180,swap=Math.abs(editRotation)%180===90;
+ const max=2400,scale=Math.min(1,max/Math.max(cw,ch));
+ canvas.width=Math.max(1,Math.round((swap?ch:cw)*scale));canvas.height=Math.max(1,Math.round((swap?cw:ch)*scale));
+ ctx.save();ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(rad);ctx.filter='brightness('+brightness+'%) contrast('+contrast+'%)';
+ ctx.drawImage(editImage,trimX,trimY,cw,ch,-(cw*scale)/2,-(ch*scale)/2,cw*scale,ch*scale);ctx.restore();
+}
+function loadEditorImage(src){
+ return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('Could not load this image for editing.'));img.src=src});
+}
+function closePhotoEditor(){
+ $('photoEditModal').classList.add('hidden');editingPhoto=null;editImage=null;
+ if(editObjectUrl){URL.revokeObjectURL(editObjectUrl);editObjectUrl=null}
+ $('replacePhotoFile').value='';
+}
 $('cancelPhotoEdit').onclick=closePhotoEditor;
 $('photoEditModal').addEventListener('click',e=>{if(e.target===$('photoEditModal'))closePhotoEditor()});
+$('rotateLeft').onclick=()=>{editRotation=(editRotation+270)%360;drawEditPreview()};
+$('rotateRight').onclick=()=>{editRotation=(editRotation+90)%360;drawEditPreview()};
+['editBrightness','editContrast','editCrop'].forEach(id=>$(id).oninput=drawEditPreview);
+$('replacePhotoFile').onchange=async()=>{
+ const file=$('replacePhotoFile').files[0];if(!file)return;
+ if(file.size>20*1024*1024){notify('Replacement photo must be 20 MB or smaller.','error');$('replacePhotoFile').value='';return}
+ try{if(editObjectUrl)URL.revokeObjectURL(editObjectUrl);editObjectUrl=URL.createObjectURL(file);editImage=await loadEditorImage(editObjectUrl);drawEditPreview()}
+ catch(e){notify(e.message,'error')}
+};
 $('savePhotoEdit').onclick=async()=>{
- if(!editingPhoto)return;
- const title=$('editPhotoTitle').value.trim();
- const category=$('editPhotoCategory').value;
+ if(!editingPhoto||!editImage)return;
+ const title=$('editPhotoTitle').value.trim(),category=$('editPhotoCategory').value;
  if(!title){notify('Please enter a photo title.','error');return}
  const button=$('savePhotoEdit');button.disabled=true;button.textContent='Saving…';
- try{const {error}=await supabase.from('gallery_photos').update({title,category}).eq('id',editingPhoto.id);if(error)throw error;closePhotoEditor();notify('Photo details updated.');await loadPhotos()}
- catch(e){notify('Could not update photo: '+e.message,'error')}
- finally{button.disabled=false;button.textContent='Save changes'}
+ try{
+  const blob=await new Promise((resolve,reject)=>$('editCanvas').toBlob(b=>b?resolve(b):reject(new Error('Could not process edited image.')),'image/jpeg',.92));
+  const {error:uploadError}=await supabase.storage.from('anvika-gallery').upload(editingPhoto.storage_path,blob,{upsert:true,contentType:'image/jpeg',cacheControl:'0'});
+  if(uploadError)throw uploadError;
+  const {error}=await supabase.from('gallery_photos').update({title,category,content_type:'image/jpeg'}).eq('id',editingPhoto.id);
+  if(error)throw error;
+  closePhotoEditor();notify('Edited photo saved successfully.');await loadPhotos();
+ }catch(e){notify('Could not save edited photo: '+e.message,'error')}
+ finally{button.disabled=false;button.textContent='Save edited photo'}
 };
-async function editPhoto(p){editingPhoto=p;$('editPhotoTitle').value=p.title||'';$('editPhotoCategory').value=categories.includes(p.category)?p.category:categories[0];$('photoEditModal').classList.remove('hidden')}
+async function editPhoto(p){
+ editingPhoto=p;editRotation=0;$('editPhotoTitle').value=p.title||'';$('editPhotoCategory').value=categories.includes(p.category)?p.category:categories[0];
+ $('editBrightness').value=100;$('editContrast').value=100;$('editCrop').value=0;$('replacePhotoFile').value='';
+ try{const url=supabase.storage.from('anvika-gallery').getPublicUrl(p.storage_path).data.publicUrl;editImage=await loadEditorImage(url);$('photoEditModal').classList.remove('hidden');drawEditPreview()}
+ catch(e){editingPhoto=null;notify('Photo editor could not open: '+e.message,'error')}
+}
 async function deletePhoto(p){if(!confirm('Permanently delete "'+p.title+'"?'))return;const {error:dbErr}=await supabase.from('gallery_photos').delete().eq('id',p.id);if(dbErr){notify(dbErr.message,'error');return}const {error:stErr}=await supabase.storage.from('anvika-gallery').remove([p.storage_path]);if(stErr){notify('Record deleted, but image cleanup failed: '+stErr.message,'error');return}notify('Photo deleted.');loadPhotos()}
 $('refresh').onclick=()=>{const b=$('refresh');b.disabled=true;b.textContent='Refreshing…';window.location.reload();};
 checkSession();
