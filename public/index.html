@@ -104,12 +104,9 @@ if(enquiryForm){
   const emailOk=/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(payload.email);
   if(payload.name.length<2||payload.name.length>120||! /^\d{10}$/.test(payload.phone)||!emailOk||payload.organisation.length<2||payload.organisation.length>180||payload.requirement.length<10||payload.requirement.length>3000){errorBox.hidden=false;errorBox.textContent='Please enter a valid name, 10-digit Indian mobile number, valid email address, organisation and requirement (at least 10 characters).';button.disabled=false;button.textContent='Send enquiry';return}
   try{
-   const {error}=await supabase.from('enquiries').insert(payload);
+   const {data,error}=await supabase.functions.invoke('notify-enquiry',{body:payload});
    if(error)throw error;
-   // Save the enquiry first. Email notification runs server-side; a mail outage
-   // must not lose the enquiry or prevent the customer from seeing confirmation.
-   const {error:mailError}=await supabase.functions.invoke('notify-enquiry',{body:payload});
-   if(mailError)console.error('ANVIKA email notification failed:',mailError);
+   if(!data?.success)throw new Error(data?.error||'Please try again');
    enquiryForm.hidden=true;
    const thanks=document.getElementById('enquiry-thanks');thanks.hidden=false;thanks.focus();
   }catch(err){errorBox.hidden=false;errorBox.textContent='Enquiry could not be submitted. Please call +91 82280 15480. '+(err.message||'');}
