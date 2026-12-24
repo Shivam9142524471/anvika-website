@@ -18,10 +18,12 @@ serve(async (req) => {
   try {
     const body = await req.json();
     const name = String(body.name ?? "").trim().slice(0, 120);
-    const phone = String(body.phone ?? "").trim().slice(0, 40);
+    const phone = String(body.phone ?? "").replace(/\\D/g, "").replace(/^91(?=[6-9]\\d{9}$)/, "");
+    const email = String(body.email ?? "").trim().toLowerCase().slice(0, 254);
     const organisation = String(body.organisation ?? "").trim().slice(0, 180);
     const requirement = String(body.requirement ?? "").trim().slice(0, 3000);
-    if (!name || phone.length < 5) {
+    const emailOk = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$/i.test(email);
+    if (name.length < 2 || name.length > 120 || !/^[6-9]\\d{9}$/.test(phone) || !emailOk || organisation.length < 2 || requirement.length < 10) {
       return new Response(JSON.stringify({ error: "Name and valid phone are required" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
@@ -30,6 +32,7 @@ serve(async (req) => {
       <h2>New ANVIKA Website Enquiry</h2>
       <p><b>Name:</b> ${escapeHtml(name)}</p>
       <p><b>Phone:</b> ${escapeHtml(phone)}</p>
+      <p><b>Email:</b> ${escapeHtml(email)}</p>
       <p><b>Organisation:</b> ${escapeHtml(organisation || "Not provided")}</p>
       <p><b>Requirement:</b><br>${escapeHtml(requirement || "Not provided").replace(/\n/g, "<br>")}</p>
     `;
@@ -42,7 +45,7 @@ serve(async (req) => {
         to: [TO_EMAIL],
         subject: `New ANVIKA enquiry from ${name}`,
         html,
-        reply_to: undefined,
+        reply_to: email,
       }),
     });
     const result = await response.json();
