@@ -96,4 +96,21 @@ footer{background:#0c192e;color:#cbd5e1;padding:30px 0}.foot{display:flex;justif
   });
 })();
 </script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://yffworylbqxlmweujmjs.supabase.co','sb_publishable_zFV0IkeO4f1Nj6Jvj3z1yA_v7ct06BX');
+(async()=>{
+ try{
+  const {data,error}=await supabase.from('site_settings').select('data').eq('id','main').single();
+  if(!error&&data?.data){const s=data.data;const set=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined&&v!==null)el.textContent=v};
+   set('site-hero-eyebrow',s.heroEyebrow);set('site-hero-title',s.heroTitle);set('site-hero-text',s.heroText);set('site-about-text',s.aboutText);set('site-cta-title',s.ctaTitle);set('site-cta-text',s.ctaText);set('site-business-name',s.businessName);set('site-footer-name',s.businessName);set('site-address',s.address);set('site-footer-address',s.address);
+   const phone=document.getElementById('site-phone');if(phone&&s.phone){phone.textContent=s.phone;phone.href='tel:'+s.phone.replace(/[^+\d]/g,'')}
+   const email=document.getElementById('site-email');if(email&&s.email){email.textContent=s.email;email.href='mailto:'+s.email}
+   const root=document.getElementById('site-services');if(root&&Array.isArray(s.services)){root.innerHTML='';s.services.forEach(x=>{const card=document.createElement('article');card.className='card';const icon=document.createElement('div');icon.className='icon';icon.textContent=x.icon||'✦';const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.textContent=x.description;card.append(icon,h,p);root.append(card)})}
+  }
+  const {data:photos,error:photoError}=await supabase.from('gallery_photos').select('*').order('created_at',{ascending:false});
+  if(!photoError&&photos){const root=document.getElementById('public-gallery');root.innerHTML='';photos.forEach(p=>{const card=document.createElement('article');card.className='gallery-item';const img=document.createElement('img');img.src=supabase.storage.from('anvika-gallery').getPublicUrl(p.storage_path).data.publicUrl;img.alt=p.title;const meta=document.createElement('div');const title=document.createElement('strong');title.textContent=p.title;const cat=document.createElement('small');cat.textContent=p.category;meta.append(title,cat);card.append(img,meta);root.append(card)})}
+ }catch(e){console.error('ANVIKA content load failed',e)}
+})();
+</script>
 </body></html>
