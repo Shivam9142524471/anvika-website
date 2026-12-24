@@ -4,15 +4,25 @@ const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const TO_EMAIL = "info.anvikafm@gmail.com";
 const FROM_EMAIL = "ANVIKA Website <onboarding@resend.dev>";
 
+const ALLOWED_ORIGIN = "https://shivam9142524471.github.io";
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Vary": "Origin",
+  "Cache-Control": "no-store",
 };
 
 serve(async (req) => {
+  const origin = req.headers.get("Origin");
+  if (origin !== ALLOWED_ORIGIN) return new Response("Origin not allowed", { status: 403, headers: corsHeaders });
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405, headers: corsHeaders });
+  if (!req.headers.get("content-type")?.toLowerCase().includes("application/json")) {
+    return new Response(JSON.stringify({ error: "JSON request required" }), { status: 415, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  }
+  const contentLength = Number(req.headers.get("content-length") ?? "0");
+  if (contentLength > 12000) return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   if (!RESEND_API_KEY) return new Response(JSON.stringify({ error: "Email service is not configured" }), { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
   try {
