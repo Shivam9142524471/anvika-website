@@ -3,7 +3,6 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const ADMIN_UID = "fd61a953-9d7c-4fba-8c0e-a69b8f447d1f";
 const ALLOWED_ORIGINS = new Set([
   "https://shivam9142524471.github.io",
-  "https://anvikafm.netlify.app",
 ]);
 const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
