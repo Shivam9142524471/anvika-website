@@ -45,15 +45,15 @@ on storage.objects for select to anon, authenticated using (bucket_id = 'anvika-
 
 drop policy if exists "Authenticated admins can upload ANVIKA gallery images" on storage.objects;
 create policy "Authenticated admins can upload ANVIKA gallery images"
-on storage.objects for insert to authenticated with check (bucket_id = 'anvika-gallery');
+on storage.objects for insert to authenticated with check (bucket_id = 'anvika-gallery' and (storage.foldername(name))[1] = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f');
 
 drop policy if exists "Authenticated admins can update ANVIKA gallery images" on storage.objects;
 create policy "Authenticated admins can update ANVIKA gallery images"
-on storage.objects for update to authenticated using (bucket_id = 'anvika-gallery') with check (bucket_id = 'anvika-gallery');
+on storage.objects for update to authenticated using (bucket_id = 'anvika-gallery' and (storage.foldername(name))[1] = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f') with check (bucket_id = 'anvika-gallery' and (storage.foldername(name))[1] = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f');
 
 drop policy if exists "Authenticated admins can delete ANVIKA gallery images" on storage.objects;
 create policy "Authenticated admins can delete ANVIKA gallery images"
-on storage.objects for delete to authenticated using (bucket_id = 'anvika-gallery');
+on storage.objects for delete to authenticated using (bucket_id = 'anvika-gallery' and (storage.foldername(name))[1] = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f');
 
 insert into public.site_settings (id, data)
 values ('main', jsonb_build_object(
