@@ -24,19 +24,37 @@ create policy "Public can read site settings"
 on public.site_settings for select to anon, authenticated using (true);
 
 drop policy if exists "Admins can manage site settings" on public.site_settings;
-create policy "Admins can manage site settings"
-on public.site_settings for all to authenticated using (auth.uid() = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid) with check (auth.uid() = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid);
+drop policy if exists "ANVIKA admin can insert site settings" on public.site_settings;
+drop policy if exists "ANVIKA admin can update site settings" on public.site_settings;
+create policy "ANVIKA admin can insert site settings"
+on public.site_settings for insert to authenticated
+with check ((select auth.uid()) = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid);
+create policy "ANVIKA admin can update site settings"
+on public.site_settings for update to authenticated
+using ((select auth.uid()) = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid)
+with check ((select auth.uid()) = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid);
 
 drop policy if exists "Public can read gallery photos" on public.gallery_photos;
 create policy "Public can read gallery photos"
 on public.gallery_photos for select to anon, authenticated using (true);
 
 drop policy if exists "Admins can manage gallery photos" on public.gallery_photos;
-create policy "Admins can manage gallery photos"
-on public.gallery_photos for all to authenticated using (auth.uid() = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid) with check (auth.uid() = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid);
+drop policy if exists "ANVIKA admin can insert gallery photos" on public.gallery_photos;
+drop policy if exists "ANVIKA admin can update gallery photos" on public.gallery_photos;
+drop policy if exists "ANVIKA admin can delete gallery photos" on public.gallery_photos;
+create policy "ANVIKA admin can insert gallery photos"
+on public.gallery_photos for insert to authenticated
+with check ((select auth.uid()) = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid);
+create policy "ANVIKA admin can update gallery photos"
+on public.gallery_photos for update to authenticated
+using ((select auth.uid()) = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid)
+with check ((select auth.uid()) = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid);
+create policy "ANVIKA admin can delete gallery photos"
+on public.gallery_photos for delete to authenticated
+using ((select auth.uid()) = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid);
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('anvika-gallery', 'anvika-gallery', true, 4194304, array['image/jpeg','image/png','image/webp','image/gif'])
+values ('anvika-gallery', 'anvika-gallery', true, 20971520, array['image/jpeg','image/png','image/webp','image/gif'])
 on conflict (id) do update set public = true, file_size_limit = 4194304, allowed_mime_types = excluded.allowed_mime_types;
 
 drop policy if exists "Public can view ANVIKA gallery images" on storage.objects;
@@ -44,16 +62,37 @@ create policy "Public can view ANVIKA gallery images"
 on storage.objects for select to anon, authenticated using (bucket_id = 'anvika-gallery');
 
 drop policy if exists "Authenticated admins can upload ANVIKA gallery images" on storage.objects;
-create policy "Authenticated admins can upload ANVIKA gallery images"
-on storage.objects for insert to authenticated with check (bucket_id = 'anvika-gallery' and (storage.foldername(name))[1] = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f');
+drop policy if exists "ANVIKA admin can upload gallery images" on storage.objects;
+create policy "ANVIKA admin can upload gallery images"
+on storage.objects for insert to authenticated with check (
+  bucket_id = 'anvika-gallery'
+  and (select auth.uid()) = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+);
 
 drop policy if exists "Authenticated admins can update ANVIKA gallery images" on storage.objects;
-create policy "Authenticated admins can update ANVIKA gallery images"
-on storage.objects for update to authenticated using (bucket_id = 'anvika-gallery' and (storage.foldername(name))[1] = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f') with check (bucket_id = 'anvika-gallery' and (storage.foldername(name))[1] = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f');
+drop policy if exists "ANVIKA admin can update gallery images" on storage.objects;
+create policy "ANVIKA admin can update gallery images"
+on storage.objects for update to authenticated
+using (
+  bucket_id = 'anvika-gallery'
+  and (select auth.uid()) = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+)
+with check (
+  bucket_id = 'anvika-gallery'
+  and (select auth.uid()) = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+);
 
 drop policy if exists "Authenticated admins can delete ANVIKA gallery images" on storage.objects;
-create policy "Authenticated admins can delete ANVIKA gallery images"
-on storage.objects for delete to authenticated using (bucket_id = 'anvika-gallery' and (storage.foldername(name))[1] = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f');
+drop policy if exists "ANVIKA admin can delete gallery images" on storage.objects;
+create policy "ANVIKA admin can delete gallery images"
+on storage.objects for delete to authenticated using (
+  bucket_id = 'anvika-gallery'
+  and (select auth.uid()) = 'fd61a953-9d7c-4fba-8c0e-a69b8f447d1f'::uuid
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+);
 
 insert into public.site_settings (id, data)
 values ('main', jsonb_build_object(
