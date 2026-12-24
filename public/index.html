@@ -70,38 +70,19 @@ footer{background:#0c192e;color:#cbd5e1;padding:30px 0}.foot{display:flex;justif
   <div><div class="eyebrow">About ANVIKA</div><h2 style="font-size:2.5rem;line-height:1.15;color:var(--navy)">Committed to dependable facility support.</h2><p id="site-about-text" style="color:var(--muted)">ANVIKA Integrated Facility Management is a service-focused business based in Bokaro, Jharkhand. We aim to support healthcare institutions, offices and commercial establishments with dependable housekeeping, manpower and facility management services.</p><div class="checks"><div class="check">Service-oriented approach</div><div class="check">Professional coordination</div><div class="check">Defined work processes</div><div class="check">Client-focused support</div></div></div>
   <div class="about-panel"><div class="eyebrow">Our commitment</div><h3>Clean spaces. Coordinated teams. Reliable support.</h3><p>We work with clients to understand their facility requirements and deliver services according to agreed standards, schedules and responsibilities.</p></div>
 </div></section>
-<section id="gallery"><div class="wrap"><div class="section-head"><div class="eyebrow">Our work</div><h2>ANVIKA Photo Gallery</h2><p>Explore our facility management, housekeeping and support services.</p></div><div id="public-gallery" class="gallery-grid"><div class="gallery-empty">Loading gallery photos…</div></div></div></section>
+<section id="gallery"><div class="wrap"><div class="section-head"><div class="eyebrow">Our work</div><h2>ANVIKA Photo Gallery</h2><p>Explore our facility management, housekeeping and support services.</p></div><div id="public-gallery" class="gallery-grid">
+  <article class="gallery-item"><img src="anvika-logo.jpg" alt="ANVIKA Facility Management"><div><strong>ANVIKA Facility Management</strong><small>Professional facility support</small></div></article>
+  <article class="gallery-item"><img src="anvika-logo.jpg" alt="Housekeeping and cleaning services"><div><strong>Housekeeping & Cleaning</strong><small>Clean and organised spaces</small></div></article>
+  <article class="gallery-item"><img src="anvika-logo.jpg" alt="Manpower services"><div><strong>Manpower Services</strong><small>Coordinated support teams</small></div></article>
+</div></div></section>
 <section class="cta"><div class="wrap cta-box"><div><h2 id="site-cta-title">Looking for dependable facility support?</h2><p id="site-cta-text">Tell us about your facility and the services you need.</p></div><a class="btn" href="#contact">Contact ANVIKA</a></div></section>
 <section id="contact"><div class="wrap"><div class="section-head"><div class="eyebrow">Contact</div><h2>Let’s discuss your requirements</h2><p>Reach out for housekeeping, manpower or facility management enquiries.</p></div>
 <div class="contact-grid"><div class="contact-info"><h3 id="site-business-name">ANVIKA</h3><div class="contact-line"><b>Business</b>Integrated Facility Management</div><div class="contact-line"><b>Location</b><span id="site-address">Chas, Bokaro Steel City, Jharkhand – 827013, India</span></div><div class="contact-line"><b>Phone</b><a id="site-phone" href="tel:+918228015480">+91 82280 15480</a></div><div class="contact-line"><b>Email</b><a id="site-email" href="mailto:Info.anvikafm@gmail.com">Info.anvikafm@gmail.com</a></div><div class="contact-line"><b>Services</b>Housekeeping · Manpower Supply · Facility Management</div></div>
-<div><form name="enquiry" method="POST" data-netlify="true"><input type="hidden" name="form-name" value="enquiry"><input type="text" name="name" aria-label="Name" placeholder="Your name" required><input type="tel" name="phone" aria-label="Phone" placeholder="Your phone number" required><input type="text" name="organisation" aria-label="Organisation" placeholder="Hospital / Company name"><textarea name="requirement" aria-label="Requirement" placeholder="Tell us about your service requirement"></textarea><button class="btn" type="submit">Send enquiry</button><p class="form-error" role="alert" hidden>Sorry, your enquiry could not be sent. Please try again or call us on <a href="tel:+918228015480">+91 82280 15480</a>.</p></form>
+<div><form name="enquiry" action="mailto:Info.anvikafm@gmail.com" method="POST" enctype="text/plain"><input type="text" name="name" aria-label="Name" placeholder="Your name" required><input type="tel" name="phone" aria-label="Phone" placeholder="Your phone number" required><input type="text" name="organisation" aria-label="Organisation" placeholder="Hospital / Company name"><textarea name="requirement" aria-label="Requirement" placeholder="Tell us about your service requirement"></textarea><button class="btn" type="submit">Send enquiry</button><p class="form-error" role="alert" hidden>Sorry, your enquiry could not be sent. Please try again or call us on <a href="tel:+918228015480">+91 82280 15480</a>.</p></form>
 <div class="thanks" id="enquiry-thanks" tabindex="-1" hidden><h3>Thank you!</h3><p>We have received your enquiry and will get back to you soon.</p></div></div></div></div></section>
 </main>
 <footer><div class="wrap foot"><div><strong id="site-footer-name">ANVIKA</strong> · Integrated Facility Management</div><div id="site-footer-address">Chas, Bokaro Steel City, Jharkhand – 827013</div><div>© <span id="year">2026</span> ANVIKA. All rights reserved.</div></div></footer>
 <script>
-(function(){
-  fetch('/.netlify/functions/gallery?action=settings').then(function(r){if(!r.ok)throw new Error('Settings unavailable');return r.json()}).then(function(data){
-    var s=data.settings||{};function set(id,value){var el=document.getElementById(id);if(el&&value!==undefined)el.textContent=value;}
-    set('site-hero-eyebrow',s.heroEyebrow);set('site-hero-title',s.heroTitle);set('site-hero-text',s.heroText);set('site-about-text',s.aboutText);set('site-cta-title',s.ctaTitle);set('site-cta-text',s.ctaText);set('site-business-name',s.businessName);set('site-footer-name',s.businessName);set('site-address',s.address);set('site-footer-address',s.address);
-    var phone=document.getElementById('site-phone');if(phone&&s.phone){phone.textContent=s.phone;phone.href='tel:'+s.phone.replace(/[^+0-9]/g,'');}
-    var email=document.getElementById('site-email');if(email&&s.email){email.textContent=s.email;email.href='mailto:'+s.email;}
-    if(s.metaTitle)document.title=s.metaTitle;var meta=document.querySelector('meta[name="description"]');if(meta&&s.metaDescription)meta.content=s.metaDescription;
-    var cards=document.getElementById('site-services');if(cards&&Array.isArray(s.services)){cards.innerHTML='';s.services.forEach(function(item){var article=document.createElement('article');article.className='card';var icon=document.createElement('div');icon.className='icon';icon.textContent=item.icon||'✦';var h=document.createElement('h3');h.textContent=item.title;var p=document.createElement('p');p.textContent=item.description;article.append(icon,h,p);cards.append(article);});}
-  }).catch(function(){});
-})();
-(function(){
-  var gallery=document.getElementById('public-gallery');
-  fetch('/.netlify/functions/gallery?action=list').then(function(r){if(!r.ok)throw new Error('Gallery unavailable');return r.json()}).then(function(data){
-    gallery.innerHTML='';
-    if(!data.photos || !data.photos.length){gallery.innerHTML='<div class="gallery-empty">New project photos will appear here soon.</div>';return;}
-    data.photos.forEach(function(photo){
-      var item=document.createElement('article');item.className='gallery-item';
-      var img=document.createElement('img');img.loading='lazy';img.src='/.netlify/functions/gallery?action=image&id='+encodeURIComponent(photo.id);img.alt=photo.title||'ANVIKA facility management photo';
-      var info=document.createElement('div');var title=document.createElement('strong');title.textContent=photo.title||'ANVIKA Facility Photo';var category=document.createElement('small');category.textContent=photo.category;
-      info.appendChild(title);info.appendChild(category);item.appendChild(img);item.appendChild(info);gallery.appendChild(item);
-    });
-  }).catch(function(){gallery.innerHTML='<div class="gallery-empty">Gallery photos are temporarily unavailable. Please visit again shortly.</div>';});
-})();
 (function(){
   var form=document.querySelector('form[name="enquiry"]');
   var thanks=document.getElementById('enquiry-thanks');
