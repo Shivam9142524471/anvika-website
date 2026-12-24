@@ -79,7 +79,7 @@ function renderEnquiries(){
   const actions=document.createElement('div');actions.className='actions';
   const call=document.createElement('a');call.className='btn secondary';call.textContent='Call';call.href='tel:'+String(item.phone||'').replace(/[^+\\d]/g,'');
   const wa=document.createElement('a');wa.className='btn secondary';wa.textContent='WhatsApp';wa.target='_blank';wa.rel='noopener';wa.href='https://wa.me/'+String(item.phone||'').replace(/[^0-9]/g,'')+'?text='+encodeURIComponent('Hello '+(item.name||'')+', regarding your enquiry to ANVIKA.');
-  const mail=document.createElement('a');mail.className='btn secondary';mail.textContent='Email';mail.href=item.email?'mailto:'+item.email+'?subject='+encodeURIComponent('Regarding your ANVIKA enquiry'):'javascript:void(0)';if(!item.email){mail.setAttribute('aria-disabled','true');mail.style.opacity='.5';mail.style.pointerEvents='none'}
+  const mail=document.createElement('a');mail.className='btn secondary';mail.textContent='Email';mail.href=item.email?'mailto:'+item.email+'?subject='+encodeURIComponent('Regarding your ANVIKA enquiry')+'&body='+encodeURIComponent('Hello '+(item.name||'')+',\n\nRegarding your enquiry to ANVIKA.\n\n'):'#';if(!item.email){mail.setAttribute('aria-disabled','true');mail.style.opacity='.5';mail.style.pointerEvents='none'}
   actions.append(call,wa,mail);
   body.append(heading,org,email,req,date,statusLabel,status,save,actions);card.append(body);root.append(card);
  });
