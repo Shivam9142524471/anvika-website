@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://yffworylbqxlmweujmjs.supabase.co">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="description" content="Professional housekeeping, manpower and integrated facility management services in Bokaro, Jharkhand.">
 <title>ANVIKA | Integrated Facility Management</title>
 <style>
@@ -119,8 +121,8 @@ if(enquiryForm){
    const email=document.getElementById('site-email');if(email&&s.email){email.textContent=s.email;email.href='mailto:'+s.email}
    const root=document.getElementById('site-services');if(root&&Array.isArray(s.services)){root.innerHTML='';s.services.forEach(x=>{const card=document.createElement('article');card.className='card';const icon=document.createElement('div');icon.className='icon';icon.textContent=x.icon||'✦';const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.textContent=x.description;card.append(icon,h,p);root.append(card)})}
   }
-  const {data:photos,error:photoError}=await supabase.from('gallery_photos').select('*').order('created_at',{ascending:false});
-  if(!photoError&&photos){const root=document.getElementById('public-gallery');root.innerHTML='';photos.forEach(p=>{const card=document.createElement('article');card.className='gallery-item';const img=document.createElement('img');img.src=supabase.storage.from('anvika-gallery').getPublicUrl(p.storage_path).data.publicUrl;img.alt=p.title;const meta=document.createElement('div');const title=document.createElement('strong');title.textContent=p.title;const cat=document.createElement('small');cat.textContent=p.category;meta.append(title,cat);card.append(img,meta);root.append(card)})}
+  const {data:photos,error:photoError}=await supabase.from('gallery_photos').select('storage_path,created_at').order('created_at',{ascending:false});
+  if(!photoError&&photos){const root=document.getElementById('public-gallery');root.innerHTML='';photos.forEach(p=>{const card=document.createElement('article');card.className='gallery-item';const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.fetchPriority='low';img.src=supabase.storage.from('anvika-gallery').getPublicUrl(p.storage_path).data.publicUrl;img.alt='ANVIKA facility management gallery photo';const meta=document.createElement('div');const title=document.createElement('strong');title.textContent=p.title;const cat=document.createElement('small');cat.textContent=p.category;meta.append(title,cat);card.append(img,meta);root.append(card)})}
  }catch(e){console.error('ANVIKA content load failed',e)}
 })();
 </script>
