@@ -40,7 +40,7 @@ serve(async (req) => {
   }
   const declaredLength = Number(req.headers.get("content-length") ?? "0");
   if (declaredLength > MAX_BODY_BYTES) return json(413, { error: "Request too large" });
-  if (!RESEND_API_KEY || !SUPABASE_URL || !SERVICE_ROLE_KEY) {
+  if (!SUPABASE_URL || !SERVICE_ROLE_KEY) {
     console.error("notify-enquiry server configuration is incomplete");
     return json(503, { error: "Email service is temporarily unavailable" });
   }
@@ -51,6 +51,7 @@ serve(async (req) => {
       return json(413, { error: "Request too large" });
     }
     const body = JSON.parse(rawBody);
+    if (String(body.website ?? "").trim()) return json(200, { success: true });
     const name = String(body.name ?? "").trim().slice(0, 120);
     const phone = String(body.phone ?? "").replace(/\D/g, "");
     const email = String(body.email ?? "").trim().toLowerCase().slice(0, 254);
@@ -63,9 +64,7 @@ serve(async (req) => {
     }
 
     // Persistent, atomic per-IP rate limit. Only the server-side service role can call this RPC.
-    const ip = req.headers.get("cf-connecting-ip") ??
-      req.headers.get("x-real-ip") ??
-      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+    const ip = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-real-ip") ?? "unknown";
     const ipHash = await sha256(ip);
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
       auth: { autoRefreshToken: false, persistSession: false },
@@ -101,23 +100,29 @@ serve(async (req) => {
       <p><b>Organisation:</b> ${escapeHtml(organisation)}</p>
       <p><b>Requirement:</b><br>${escapeHtml(requirement).replace(/\n/g, "<br>")}</p>
     `;
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: FROM_EMAIL,
-        to: [TO_EMAIL],
-        subject: `New ANVIKA enquiry from ${name}`,
-        html,
-        reply_to: email,
-      }),
-    });
-    if (!response.ok) {
-      console.error("Resend notification failed with status:", response.status);
-      return json(502, { error: "Notification email could not be sent" });
+    let emailSent = false;
+    if (RESEND_API_KEY) {
+      try {
+        const response = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            from: FROM_EMAIL,
+            to: [TO_EMAIL],
+            subject: `New ANVIKA enquiry from ${name}`,
+            html,
+            reply_to: email,
+          }),
+        });
+        if (response.ok) emailSent = true;
+        else console.error("Resend notification failed with status:", response.status);
+      } catch (notificationError) {
+        console.error("Resend notification request failed:", notificationError instanceof Error ? notificationError.message : "Unknown error");
+      }
+    } else {
+      console.warn("RESEND_API_KEY is not configured; enquiry saved without email notification.");
     }
-    const result = await response.json();
-    return json(200, { success: true, id: result.id });
+    return json(200, { success: true, emailSent });
   } catch (error) {
     console.error("notify-enquiry failed:", error instanceof Error ? error.message : "Unknown error");
     return json(400, { error: "Invalid request" });
