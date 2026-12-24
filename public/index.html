@@ -73,9 +73,9 @@ footer{background:#0c192e;color:#cbd5e1;padding:30px 0}.foot{display:flex;justif
   <div class="about-panel"><div class="eyebrow">Our commitment</div><h3>Clean spaces. Coordinated teams. Reliable support.</h3><p>We work with clients to understand their facility requirements and deliver services according to agreed standards, schedules and responsibilities.</p></div>
 </div></section>
 <section id="gallery"><div class="wrap"><div class="section-head"><div class="eyebrow">Our work</div><h2>ANVIKA Photo Gallery</h2><p>Explore our facility management, housekeeping and support services.</p></div><div id="public-gallery" class="gallery-grid">
-  <article class="gallery-item"><img src="anvika-logo.jpg" alt="ANVIKA Facility Management"><div><strong>ANVIKA Facility Management</strong><small>Professional facility support</small></div></article>
-  <article class="gallery-item"><img src="anvika-logo.jpg" alt="Housekeeping and cleaning services"><div><strong>Housekeeping & Cleaning</strong><small>Clean and organised spaces</small></div></article>
-  <article class="gallery-item"><img src="anvika-logo.jpg" alt="Manpower services"><div><strong>Manpower Services</strong><small>Coordinated support teams</small></div></article>
+  <article class="gallery-item"><img src="anvika-logo.jpg" alt="ANVIKA facility management photo"></article>
+  <article class="gallery-item"><img src="anvika-logo.jpg" alt="ANVIKA facility management photo"></article>
+  <article class="gallery-item"><img src="anvika-logo.jpg" alt="ANVIKA facility management photo"></article>
 </div></div></section>
 <section class="cta"><div class="wrap cta-box"><div><h2 id="site-cta-title">Looking for dependable facility support?</h2><p id="site-cta-text">Tell us about your facility and the services you need.</p></div><a class="btn" href="#contact">Contact ANVIKA</a></div></section>
 <section id="contact"><div class="wrap"><div class="section-head"><div class="eyebrow">Contact</div><h2>Let’s discuss your requirements</h2><p>Reach out for housekeeping, manpower or facility management enquiries.</p></div>
@@ -121,8 +121,8 @@ if(enquiryForm){
    const email=document.getElementById('site-email');if(email&&s.email){email.textContent=s.email;email.href='mailto:'+s.email}
    const root=document.getElementById('site-services');if(root&&Array.isArray(s.services)){root.innerHTML='';s.services.forEach(x=>{const card=document.createElement('article');card.className='card';const icon=document.createElement('div');icon.className='icon';icon.textContent=x.icon||'✦';const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.textContent=x.description;card.append(icon,h,p);root.append(card)})}
   }
-  const {data:photos,error:photoError}=await supabase.from('gallery_photos').select('storage_path,created_at').order('created_at',{ascending:false});
-  if(!photoError&&photos){const root=document.getElementById('public-gallery');root.innerHTML='';photos.forEach(p=>{const card=document.createElement('article');card.className='gallery-item';const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.fetchPriority='low';img.src=supabase.storage.from('anvika-gallery').getPublicUrl(p.storage_path).data.publicUrl;img.alt='ANVIKA facility management gallery photo';const meta=document.createElement('div');const title=document.createElement('strong');title.textContent=p.title;const cat=document.createElement('small');cat.textContent=p.category;meta.append(title,cat);card.append(img,meta);root.append(card)})}
+  const {data:photos,error:photoError}=await supabase.from('gallery_photos').select('storage_path').order('created_at',{ascending:false});
+  if(!photoError&&photos){const root=document.getElementById('public-gallery');root.innerHTML='';photos.forEach(p=>{const card=document.createElement('article');card.className='gallery-item';const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.fetchPriority='low';img.src=supabase.storage.from('anvika-gallery').getPublicUrl(p.storage_path).data.publicUrl;img.alt='ANVIKA facility management gallery photo';card.append(img);root.append(card)})}
  }catch(e){console.error('ANVIKA content load failed',e)}
 })();
 </script>
