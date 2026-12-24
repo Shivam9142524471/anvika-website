@@ -3,10 +3,10 @@
 Website source for ANVIKA Facility Management, deployed on Netlify.
 
 ## Netlify build settings
-- Build command: `npm install`
-- Publish directory: `.`
+- Publish directory: `public`
 - Functions directory: `netlify/functions`
 - Node.js: 20 or newer
+- Install dependencies from `package.json`
 
 ## Required Netlify environment variables
 - `ANVIKA_ADMIN_PASSWORD` — secret, Functions/Runtime scope
