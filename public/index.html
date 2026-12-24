@@ -154,19 +154,43 @@ if(enquiryForm){
   const errorBox=enquiryForm.querySelector('.form-error');
   button.disabled=true;button.textContent='Sending…';errorBox.hidden=true;
   const fd=new FormData(enquiryForm);
-  if(String(fd.get("website")||"").trim()){enquiryForm.hidden=true;document.getElementById("enquiry-thanks").hidden=false;return;}
-  const payload={name:String(fd.get('name')||'').trim(),phone:String(fd.get('phone')||'').replace(/\D/g,''),email:String(fd.get('email')||'').trim().toLowerCase(),organisation:String(fd.get('organisation')||'').trim(),requirement:String(fd.get('requirement')||'').trim()};
-  const emailOk=/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(payload.email);
-  if(payload.name.length<2||payload.name.length>120||! /^\d{10}$/.test(payload.phone)||!emailOk||payload.organisation.length<2||payload.organisation.length>180||payload.requirement.length<10||payload.requirement.length>3000){errorBox.hidden=false;errorBox.textContent='Please enter a valid name, 10-digit Indian mobile number, valid email address, organisation and requirement (at least 10 characters).';button.disabled=false;button.textContent='Send enquiry';return}
-  try{
-   const {error}=await supabase.from('enquiries').insert(payload);
-   if(error)throw error;
-   const {error:mailError}=await supabase.functions.invoke('notify-enquiry',{body:payload});
-   if(mailError)console.error('ANVIKA email notification failed:',mailError);
+  const website=String(fd.get('website')||'').trim();
+  if(website){
    enquiryForm.hidden=true;
-   const thanks=document.getElementById('enquiry-thanks');thanks.hidden=false;thanks.focus();
-  }catch(err){errorBox.hidden=false;errorBox.textContent='Enquiry could not be submitted. Please call +91 82280 15480. '+(err.message||'');}
-  finally{button.disabled=false;button.textContent='Send enquiry';}
+   document.getElementById('enquiry-thanks').hidden=false;
+   return;
+  }
+  const payload={
+   name:String(fd.get('name')||'').trim(),
+   phone:String(fd.get('phone')||'').replace(/\\D/g,''),
+   email:String(fd.get('email')||'').trim().toLowerCase(),
+   organisation:String(fd.get('organisation')||'').trim(),
+   requirement:String(fd.get('requirement')||'').trim(),
+   website
+  };
+  const emailOk=/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$/i.test(payload.email);
+  if(payload.name.length<2||payload.name.length>120||!/^\\d{10}$/.test(payload.phone)||!emailOk||payload.organisation.length<2||payload.organisation.length>180||payload.requirement.length<10||payload.requirement.length>3000){
+   errorBox.hidden=false;
+   errorBox.textContent='Please enter a valid name, 10-digit Indian mobile number, valid email address, organisation and requirement (at least 10 characters).';
+   button.disabled=false;button.textContent='Send enquiry';return;
+  }
+  try{
+   const {data,error}=await supabase.functions.invoke('notify-enquiry',{body:payload});
+   if(error)throw error;
+   if(data?.success!==true)throw new Error('Enquiry service did not confirm receipt.');
+   enquiryForm.hidden=true;
+   const thanks=document.getElementById('enquiry-thanks');
+   if(data.emailSent===false){
+    thanks.querySelector('p').textContent='Your enquiry has been received. Email notification is temporarily unavailable; our team will review your message.';
+   }
+   thanks.hidden=false;thanks.focus();
+  }catch(err){
+   console.error('ANVIKA enquiry submission failed:',err);
+   errorBox.hidden=false;
+   errorBox.textContent='Enquiry could not be submitted. Please call +91 82280 15480 or email info.anvikafm@gmail.com.';
+  }finally{
+   button.disabled=false;button.textContent='Send enquiry';
+  }
  });
 }
 (async()=>{
